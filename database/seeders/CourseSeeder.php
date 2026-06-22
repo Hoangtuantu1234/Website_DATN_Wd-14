@@ -1,0 +1,118 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class CourseSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        DB::table('courses')->insert([
+            [
+                'id' => 1,
+                'instructor_id' => 2,
+                'category_id' => 1,
+                'title' => 'Laravel từ Zero đến Hero',
+                'slug' => 'laravel-tu-zero-den-hero',
+                'description' => 'Mô tả chi tiết khóa học Laravel từ Zero đến Hero',
+                'objectives' => 'Nắm vững kiến thức và thực hành dự án thực tế',
+                'thumbnail' => NULL,
+                'preview_video' => NULL,
+                'level' => 'beginner',
+                'price' => '499000.00',
+                'sale_price' => '299000.00',
+                'status' => 'published',
+                'rejection_reason' => NULL,
+                'rating_avg' => '4.50',
+                'rating_count' => 10,
+                'enrollment_count' => 0,
+                'duration_minutes' => 0,
+                'tags' => '["php", "web", "programming"]',
+                'is_featured' => 1,
+                'published_at' => '2026-06-21 13:31:54',
+                'created_at' => '2026-06-21 13:31:54',
+                'updated_at' => '2026-06-21 13:31:54',
+            ],
+            [
+                'id' => 2,
+                'instructor_id' => 2,
+                'category_id' => 2,
+                'title' => 'React.js Masterclass',
+                'slug' => 'reactjs-masterclass',
+                'description' => 'Mô tả chi tiết khóa học React.js Masterclass',
+                'objectives' => 'Nắm vững kiến thức và thực hành dự án thực tế',
+                'thumbnail' => NULL,
+                'preview_video' => NULL,
+                'level' => 'intermediate',
+                'price' => '599000.00',
+                'sale_price' => NULL,
+                'status' => 'published',
+                'rejection_reason' => NULL,
+                'rating_avg' => '4.50',
+                'rating_count' => 10,
+                'enrollment_count' => 0,
+                'duration_minutes' => 0,
+                'tags' => '["php", "web", "programming"]',
+                'is_featured' => 1,
+                'published_at' => '2026-06-21 13:31:54',
+                'created_at' => '2026-06-21 13:31:54',
+                'updated_at' => '2026-06-21 13:31:54',
+            ],
+            [
+                'id' => 3,
+                'instructor_id' => 2,
+                'category_id' => 3,
+                'title' => 'UI/UX Design Fundamentals',
+                'slug' => 'uiux-design-fundamentals',
+                'description' => 'Mô tả chi tiết khóa học UI/UX Design Fundamentals',
+                'objectives' => 'Nắm vững kiến thức và thực hành dự án thực tế',
+                'thumbnail' => NULL,
+                'preview_video' => NULL,
+                'level' => 'beginner',
+                'price' => '399000.00',
+                'sale_price' => '199000.00',
+                'status' => 'published',
+                'rejection_reason' => NULL,
+                'rating_avg' => '4.50',
+                'rating_count' => 10,
+                'enrollment_count' => 0,
+                'duration_minutes' => 0,
+                'tags' => '["php", "web", "programming"]',
+                'is_featured' => 0,
+                'published_at' => '2026-06-21 13:31:54',
+                'created_at' => '2026-06-21 13:31:54',
+                'updated_at' => '2026-06-21 13:31:54',
+            ],
+            [
+                'id' => 4,
+                'instructor_id' => 2,
+                'category_id' => 4,
+                'title' => 'Python cho Data Science',
+                'slug' => 'python-cho-data-science',
+                'description' => 'Mô tả chi tiết khóa học Python cho Data Science',
+                'objectives' => 'Nắm vững kiến thức và thực hành dự án thực tế',
+                'thumbnail' => NULL,
+                'preview_video' => NULL,
+                'level' => 'advanced',
+                'price' => '699000.00',
+                'sale_price' => '499000.00',
+                'status' => 'published',
+                'rejection_reason' => NULL,
+                'rating_avg' => '4.50',
+                'rating_count' => 10,
+                'enrollment_count' => 0,
+                'duration_minutes' => 0,
+                'tags' => '["php", "web", "programming"]',
+                'is_featured' => 0,
+                'published_at' => '2026-06-21 13:31:54',
+                'created_at' => '2026-06-21 13:31:54',
+                'updated_at' => '2026-06-21 13:31:54',
+            ],
+        ]);
+    }
+}

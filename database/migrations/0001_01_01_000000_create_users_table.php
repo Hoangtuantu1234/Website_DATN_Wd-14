@@ -16,7 +16,25 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+<<<<<<< Updated upstream
             $table->string('password');
+=======
+            $table->string('password')->nullable();
+            $table->enum('role', ['student', 'instructor', 'admin'])->default('student');
+            $table->string('avatar')->nullable();
+            $table->text('bio')->nullable();
+            $table->string('phone', 20)->nullable();
+            $table->string('google_id')->nullable()->unique();
+            $table->string('facebook_id')->nullable()->unique();
+            $table->boolean('two_factor_enabled')->default(false);
+            $table->string('two_factor_secret')->nullable();
+            $table->boolean('is_active')->default(true);
+            
+            // Gamification columns directly on users table
+            $table->integer('points')->default(0);
+            $table->json('unlocked_badge_ids')->nullable(); // Stores array of badge IDs: [1, 2, ...]
+
+>>>>>>> Stashed changes
             $table->rememberToken();
             $table->timestamps();
         });
@@ -35,6 +53,15 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
+
+        Schema::create('two_factor_codes', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('code', 6);
+            $table->timestamp('expires_at');
+            $table->boolean('used')->default(false);
+            $table->timestamps();
+        });
     }
 
     /**
@@ -42,8 +69,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('two_factor_codes');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };
