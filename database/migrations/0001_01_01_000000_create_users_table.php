@@ -16,9 +16,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-<<<<<<< Updated upstream
-            $table->string('password');
-=======
             $table->string('password')->nullable();
             $table->enum('role', ['student', 'instructor', 'admin'])->default('student');
             $table->string('avatar')->nullable();
@@ -33,8 +30,6 @@ return new class extends Migration
             // Gamification columns directly on users table
             $table->integer('points')->default(0);
             $table->json('unlocked_badge_ids')->nullable(); // Stores array of badge IDs: [1, 2, ...]
-
->>>>>>> Stashed changes
             $table->rememberToken();
             $table->timestamps();
         });

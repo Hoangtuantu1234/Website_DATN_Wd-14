@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\Faq;
-use App\Models\HomepageSetting;
 use App\Models\LearningPath;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,12 +14,12 @@ class HomeController extends Controller
 {
     public function index(Request $request): View
     {
-        $banner = HomepageSetting::where('key', 'banner')->value('value') ?? [
+        $banner = [
             'title' => 'Học mọi lúc, mọi nơi',
             'subtitle' => 'Nền tảng học trực tuyến hàng đầu Việt Nam',
         ];
 
-        $featuredIds = HomepageSetting::where('key', 'featured_course_ids')->value('value') ?? [];
+        $featuredIds = [];
 
         $featuredCourses = Course::where('status', 'published')
             ->when(! empty($featuredIds), fn ($q) => $q->whereIn('id', $featuredIds))
